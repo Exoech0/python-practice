@@ -17,3 +17,16 @@ def parse_record(subject, text):
     except ValueError:
         raise ValueError("Введіть ціле число від 0 до 100.") from None
     return make_record(subject, score)
+
+
+def show_records(records):
+    """Показати оцінки та короткий підсумок."""
+    if not records:
+        print("Журнал порожній.")
+        return
+    scores = []
+    for i, record in enumerate(records, 1):
+        print(f"{i}. {record['subject']} — {record['score']}")
+        scores.append(record["score"])
+    print(f"Записів: {len(scores)}. Середня: {sum(scores) / len(scores):.2f}")
+    print(f"Мінімум: {min(scores)}. Максимум: {max(scores)}.")
