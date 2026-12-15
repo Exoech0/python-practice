@@ -1,0 +1,10 @@
+"""Операції з оцінками."""
+
+
+def make_record(subject, score):
+    """Створити запис після перевірки обох полів."""
+    if not isinstance(subject, str) or not subject.strip():
+        raise ValueError("Потрібна назва дисципліни.")
+    if type(score) is not int or not 0 <= score <= 100:
+        raise ValueError("Оцінка має бути цілим числом від 0 до 100.")
+    return {"subject": subject.strip(), "score": score}
