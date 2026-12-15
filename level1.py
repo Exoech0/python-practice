@@ -35,6 +35,46 @@ def min_max(a, b, c):
     return lo, hi
 
 
+def is_prime(n):
+    """Перевіряє простоту цілого числа."""
+    if n < 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+
+def primes_up_to(n):
+    """Друкує прості числа до n включно в одному рядку."""
+    for k in range(2, n + 1):
+        if is_prime(k):
+            if k > 2:
+                print(" ", end="")
+            print(k, end="")
+    print()
+
+
+def count_primes(n):
+    """Рахує прості числа від 2 до n."""
+    count = 0
+    for k in range(2, n + 1):
+        if is_prime(k):
+            count += 1
+    return count
+
+
+def print_box(width, symbol="*", height=3):
+    """Друкує рамку із заданих символів."""
+    if width <= 0 or height <= 0:
+        return
+    for row in range(height):
+        if row == 0 or row == height - 1 or width == 1:
+            print(symbol * width)
+        else:
+            print(symbol + " " * (width - 2) + symbol)
+
+
 if __name__ == "__main__":
     print("1. Температура")
     for c in (100, -40, 0, 37):
@@ -47,3 +87,13 @@ if __name__ == "__main__":
     lo, hi = min_max(4, 9, 2)
     print(lo, hi)
     print(min_max(-5, -2, -9), min_max(3, 3, 3))
+    print("4. Прості числа")
+    for n in (0, 1, 2, 9, 15, 17, 29):
+        print(n, is_prime(n))
+    primes_up_to(30)
+    print("Кількість до 20:", count_primes(20))
+    print("5. Рамки")
+    print_box(4)
+    print_box(3, "#")
+    print_box(6)
+    print_box(5, "#", 4)
